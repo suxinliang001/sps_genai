@@ -1,0 +1,130 @@
+{
+  "server": "uvicorn app.main:app",
+  "platform": "Linux-6.8.0-64-generic-aarch64-with-glibc2.36",
+  "external_network": "disabled (Docker network none)",
+  "model_source": "packaged local GPT-2 weights and LoRA adapters",
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "check": "health and both checkpoints",
+      "passed": true
+    },
+    {
+      "check": "Swagger docs over HTTP",
+      "passed": true
+    },
+    {
+      "check": "OpenAPI endpoint schema",
+      "passed": true
+    },
+    {
+      "check": "sft real model generation over HTTP",
+      "passed": true
+    },
+    {
+      "check": "rl real model generation over HTTP",
+      "passed": true
+    },
+    {
+      "check": "Adapter switching preserves seeded baseline result",
+      "passed": true
+    },
+    {
+      "check": "reject zero_length with HTTP 422",
+      "passed": true
+    },
+    {
+      "check": "reject too_long with HTTP 422",
+      "passed": true
+    },
+    {
+      "check": "reject blank_prompt with HTTP 422",
+      "passed": true
+    },
+    {
+      "check": "reject negative_seed with HTTP 422",
+      "passed": true
+    },
+    {
+      "check": "Model remains cached after requests",
+      "passed": true
+    }
+  ],
+  "example_request": {
+    "start_word": "What is reinforcement learning?",
+    "length": 32,
+    "seed": 42
+  },
+  "responses": {
+    "sft": {
+      "generated_text": " Training and reinforcement learning are two different operating systems that can be applied to problems and environments. Publishing and publishing an article in reinforcement learning research makes it possible for researchers",
+      "checkpoint": "sft",
+      "format_checks": {
+        "prefix": false,
+        "single_line": true,
+        "has_content": true
+      },
+      "format_reward": 0.4,
+      "seed": 42
+    },
+    "rl": {
+      "generated_text": " Training in reinforcement learning is used in many different domains: from industry practice and leadership functions to network and organization roles, clients' needs, business operations, financial and",
+      "checkpoint": "rl",
+      "format_checks": {
+        "prefix": false,
+        "single_line": true,
+        "has_content": true
+      },
+      "format_reward": 0.4,
+      "seed": 42
+    }
+  },
+  "adapter_sha256": {
+    "llm_sft": "06617f7126a642f2b2eb22ea6f8f0a23b1a0b57fb34e3cbbd9032a6d6d8daf55",
+    "llm_rl": "3a06dc9b0c03d68b34b8cfeb74a7d49e6b8a510cad56f957cf7d2f801357783c"
+  },
+  "saved_adapter_logits_match_api_max_difference": 0.0,
+  "unit_tests": {
+    "passed": 4,
+    "failed": 0
+  },
+  "localhost_port_check": {
+    "localhost": "http://127.0.0.1:8005",
+    "health_ok": true,
+    "docs_http_status": 200,
+    "inference_http_status": 200,
+    "example_from_held_out_set": true,
+    "request": {
+      "start_word": "9 birds on the tree, the hunter shot to kill one, how many birds are left on the tree?",
+      "length": 32,
+      "seed": 44
+    },
+    "response": {
+      "generated_text": " Sure, we can rely on the information provided by high-profile conservation organizations, like the Texas Department of Agriculture's Wildlife Management Service, which reviews wildlife conservation and",
+      "checkpoint": "rl",
+      "format_checks": {
+        "prefix": true,
+        "single_line": true,
+        "has_content": true
+      },
+      "format_reward": 1.0,
+      "seed": 44
+    }
+  },
+  "runtime": {
+    "platform": "Linux-6.8.0-64-generic-aarch64-with-glibc2.36",
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "transformers": "4.57.6",
+      "peft": "0.18.1",
+      "datasets": "4.8.5",
+      "fastapi": "0.142.2",
+      "uvicorn": "0.40.0"
+    }
+  },
+  "checkpoint_logit_comparison": {
+    "prompts_tested": 2,
+    "max_absolute_difference": 0.0,
+    "comparison": "API-selected RL adapter vs directly loaded saved RL adapter"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "stage": "module9_sft",
+  "base_model": "openai-community/gpt2",
+  "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "dataset": "berkeley-nest/Nectar",
+  "dataset_revision": "3c6b4c47fa1cc38869f9f32dce1699f7abad8b06",
+  "seed": 42,
+  "train_samples": 256,
+  "test_samples": 32,
+  "selection": "Seeded stream shuffle (buffer 256), unique compact single-turn good_natured prompts; minimum-rank answer",
+  "split_sha256": {
+    "train": "2e02fa127830769b0889b3c391c678a5c4882577b16ccec575e7f5617d5597c7",
+    "test": "37ac349377a6571adb92b3400d78d5d482186affa3dc116ccf5968fb104aef71"
+  },
+  "epochs": 3,
+  "batch_size": 4,
+  "learning_rate": 0.0002,
+  "max_prompt_tokens": 96,
+  "max_answer_tokens_including_eos": 96,
+  "test_loss_before": 2.61003664606602,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.634143855422735,
+      "test_loss": 2.288299057424814
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.4410542398691177,
+      "test_loss": 2.225913114631583
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.361249439418316,
+      "test_loss": 2.19181307893288
+    }
+  ],
+  "device": "mps",
+  "trainable_parameters": 811008,
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "peft": "0.18.1",
+    "datasets": "4.8.5"
+  },
+  "elapsed_seconds": 45.789501750376076
+}

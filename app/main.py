@@ -9,9 +9,11 @@ from pydantic import BaseModel
 from app.bigram_model import BigramModel
 from app.cnn import CIFAR10CNN, CLASSES, image_transform
 from app.image_generation import router as image_generation_router
+from app.llm_api import router as llm_router
 
 app = FastAPI()
 app.include_router(image_generation_router)
+app.include_router(llm_router)
 
 MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "cifar10_cnn.pt"
 classifier = None

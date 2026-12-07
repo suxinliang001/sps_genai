@@ -1,0 +1,14 @@
+{
+  "base_model": "openai-community/gpt2",
+  "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "dataset": "berkeley-nest/Nectar",
+  "dataset_revision": "3c6b4c47fa1cc38869f9f32dce1699f7abad8b06",
+  "seed": 42,
+  "train_samples": 256,
+  "test_samples": 32,
+  "selection": "Seeded stream shuffle (buffer 256), unique compact single-turn good_natured prompts; minimum-rank answer",
+  "split_sha256": {
+    "train": "2e02fa127830769b0889b3c391c678a5c4882577b16ccec575e7f5617d5597c7",
+    "test": "37ac349377a6571adb92b3400d78d5d482186affa3dc116ccf5968fb104aef71"
+  }
+}

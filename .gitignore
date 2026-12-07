@@ -14,3 +14,11 @@ tmp/
 
 # Original instructor handout (kept locally)
 Assignment2.pdf
+
+# Keep the small, fixed Assignment 5 train/test split reproducible.
+!assignment5/data/
+!assignment5/data/**
+
+# Public pretrained GPT-2 weights are pinned and cached by the Docker build.
+# The complete base is supplied separately in the offline assignment package.
+models/base_gpt2/

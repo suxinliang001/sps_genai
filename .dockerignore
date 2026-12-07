@@ -5,3 +5,5 @@ data
 .pytest_cache
 Assignment2.pdf
 tmp
+!assignment5/data/
+!assignment5/data/**

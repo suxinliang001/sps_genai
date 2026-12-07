@@ -1,0 +1,20 @@
+FROM python:3.12-slim-bookworm
+WORKDIR /code
+ENV PYTHONUNBUFFERED=1 \
+    HF_HOME=/code/hf-cache \
+    HF_HUB_DISABLE_XET=1 \
+    LLM_DEVICE=cpu \
+    LLM_LOCAL_FILES_ONLY=1
+# CPU wheels avoid bundling NVIDIA libraries on the instructor's machine.
+RUN pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+COPY assignment5/requirements.txt /code/assignment5/requirements.txt
+RUN pip install --no-cache-dir -r /code/assignment5/requirements.txt
+COPY app /code/app
+COPY scripts /code/scripts
+COPY assignment5/data /code/assignment5/data
+# Download only the pinned public base model at build time. Runtime is offline.
+RUN python -m scripts.train_llm cache
+COPY models/llm_sft /code/models/llm_sft
+COPY models/llm_rl /code/models/llm_rl
+EXPOSE 80
+CMD ["uvicorn", "app.llm_server:app", "--host", "0.0.0.0", "--port", "80"]

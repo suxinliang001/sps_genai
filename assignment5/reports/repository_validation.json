@@ -1,0 +1,123 @@
+{
+  "repository": "https://github.com/suxinliang001/sps_genai",
+  "unit_and_regression_tests": {
+    "command": "python -m pytest -q",
+    "passed": 17,
+    "failed": 0
+  },
+  "docker_builds": {
+    "Dockerfile.assignment5": "passed",
+    "Dockerfile": "passed"
+  },
+  "standalone_http_checks": {
+    "mode": "standalone",
+    "platform": "Linux-6.8.0-64-generic-aarch64-with-glibc2.36",
+    "external_network": "disabled",
+    "all_checks_passed": true,
+    "checks": [
+      "HTTP health and both checkpoints",
+      "Swagger and OpenAPI routes",
+      "sft model inference over HTTP",
+      "rl model inference over HTTP",
+      "Invalid request rejected with HTTP 422"
+    ],
+    "example_request": {
+      "start_word": "9 birds on the tree, the hunter shot to kill one, how many birds are left on the tree?",
+      "length": 32,
+      "seed": 44
+    },
+    "responses": {
+      "sft": {
+        "generated_text": " While the number of birds is unknown, the number of dead and missing birds on the tree significantly compares to other locations in New England.",
+        "checkpoint": "sft",
+        "format_checks": {
+          "prefix": false,
+          "single_line": true,
+          "has_content": true
+        },
+        "format_reward": 0.4,
+        "seed": 44
+      },
+      "rl": {
+        "generated_text": " Sure, we can rely on the information provided by high-profile conservation organizations, like the Texas Department of Agriculture's Wildlife Management Service, which reviews wildlife conservation and",
+        "checkpoint": "rl",
+        "format_checks": {
+          "prefix": true,
+          "single_line": true,
+          "has_content": true
+        },
+        "format_reward": 1.0,
+        "seed": 44
+      }
+    },
+    "adapter_sha256": {
+      "llm_sft": "06617f7126a642f2b2eb22ea6f8f0a23b1a0b57fb34e3cbbd9032a6d6d8daf55",
+      "llm_rl": "3a06dc9b0c03d68b34b8cfeb74a7d49e6b8a510cad56f957cf7d2f801357783c"
+    },
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "transformers": "4.57.6",
+      "peft": "0.18.1",
+      "fastapi": "0.142.2"
+    }
+  },
+  "integrated_http_checks": {
+    "mode": "integrated",
+    "platform": "Linux-6.8.0-64-generic-aarch64-with-glibc2.36",
+    "external_network": "disabled",
+    "all_checks_passed": true,
+    "checks": [
+      "HTTP health and both checkpoints",
+      "Swagger and OpenAPI routes",
+      "sft model inference over HTTP",
+      "rl model inference over HTTP",
+      "Invalid request rejected with HTTP 422",
+      "Existing root, bigram generation, and embedding API requests",
+      "Existing classifier, diffusion, and EBM routes preserved"
+    ],
+    "example_request": {
+      "start_word": "9 birds on the tree, the hunter shot to kill one, how many birds are left on the tree?",
+      "length": 32,
+      "seed": 44
+    },
+    "responses": {
+      "sft": {
+        "generated_text": " While the number of birds is unknown, the number of dead and missing birds on the tree significantly compares to other locations in New England.",
+        "checkpoint": "sft",
+        "format_checks": {
+          "prefix": false,
+          "single_line": true,
+          "has_content": true
+        },
+        "format_reward": 0.4,
+        "seed": 44
+      },
+      "rl": {
+        "generated_text": " Sure, we can rely on the information provided by high-profile conservation organizations, like the Texas Department of Agriculture's Wildlife Management Service, which reviews wildlife conservation and",
+        "checkpoint": "rl",
+        "format_checks": {
+          "prefix": true,
+          "single_line": true,
+          "has_content": true
+        },
+        "format_reward": 1.0,
+        "seed": 44
+      }
+    },
+    "adapter_sha256": {
+      "llm_sft": "06617f7126a642f2b2eb22ea6f8f0a23b1a0b57fb34e3cbbd9032a6d6d8daf55",
+      "llm_rl": "3a06dc9b0c03d68b34b8cfeb74a7d49e6b8a510cad56f957cf7d2f801357783c"
+    },
+    "versions": {
+      "torch": "2.14.1+cpu",
+      "transformers": "4.57.6",
+      "peft": "0.18.1",
+      "fastapi": "0.142.2"
+    }
+  },
+  "public_base_model": {
+    "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "handling": "Downloaded and cached at build time; offline inference verified"
+  },
+  "courseworks_submitted": false
+}
